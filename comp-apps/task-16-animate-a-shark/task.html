@@ -493,6 +493,9 @@
   @media (max-width:560px){#video .cards.four{grid-template-columns:1fr 1fr}}
   #video .card h4{margin-bottom:0}
   .cards.tools9{grid-template-columns:repeat(3,1fr)}
+  .part{display:flex;align-items:center;gap:14px;margin:44px 0 8px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--navy)}
+  .part::after{content:"";flex:1;height:2px;background:var(--line)}
+  .part b{background:var(--navy);color:var(--paper);border-radius:999px;padding:6px 14px}
   .cards.tools9 h4{margin-bottom:4px}
   @media (max-width:640px){.cards.tools9{grid-template-columns:1fr 1fr}}
 </style>
@@ -504,12 +507,14 @@
   <div class="cover-frame">
     <p class="eyebrow">Computer Applications · Unit 5 · Animation</p>
     <h1>Animate a <span class="pop">Shark</span></h1>
-    <p class="subtitle">Draw a shark, paint the water, and make it swim.</p>
+    <p class="subtitle">Part 1: draw a shark and make it swim. Part 2: draw a bee and make its wings flap.</p>
     <div class="chips">
       <span>Ellipse</span>
       <span>Nodes</span>
       <span>Brush</span>
       <span>Path</span>
+      <span>Pivot</span>
+      <span>Keyframes</span>
     </div>
     <p class="meta">SCHOOL YEAR 2026–2027 · ROOM LB6</p>
     <div class="approved">Let's Animate</div>
@@ -520,8 +525,10 @@
 
   <section id="mission">
     <span class="stamp">Your Mission</span>
-    <p class="lead">In this project, you are going to draw your own <strong>shark</strong> in Wiglo, paint some <strong>water</strong>, and make the shark <strong>swim</strong> through it.</p>
+    <p class="lead">In this project, you are going to draw your own <strong>shark</strong> in Wiglo, paint some <strong>water</strong>, and make the shark <strong>swim</strong> through it. Then, in Part 2, you will draw a <strong>bee</strong>, make its <strong>wings flap</strong>, and make it <strong>fly</strong>.</p>
   </section>
+
+  <div class="part"><b>Part 1</b>Animate a Shark</div>
 
   <section id="video">
     <span class="stamp">Step 1 · Watch the Video</span>
@@ -568,8 +575,58 @@
     </div>
   </section>
 
+  <div class="part"><b>Part 2</b>Make a Bee</div>
+
+  <section id="bee-video">
+    <span class="stamp">Step 4 · Watch the Bee Video</span>
+    <p>Start a <strong>new project</strong> for your bee. Watch the <strong>whole video</strong> first. Then follow the steps below.</p>
+    <div class="vplayer">
+      <div class="video"><video controls preload="metadata" playsinline poster="bee_poster.jpg" src="bee_video.mp4">Your browser can't play this video.</video></div>
+      <div class="vctrls">
+        <button type="button" class="vBack" aria-label="Go back 10 seconds">⟲ 10s</button>
+        <button type="button" class="vPlay main">▶ Play</button>
+        <button type="button" class="vFwd" aria-label="Go forward 10 seconds">10s ⟳</button>
+        <span class="vtime">0:00 / 0:00</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="bee-tools">
+    <span class="stamp gold">Step 5 · New Things You Will Use</span>
+    <div class="cards tools9">
+      <div class="card"><p class="label">Right-click</p><h4>Duplicate</h4><p>Make a copy of the wing.</p></div>
+      <div class="card"><p class="label">Timeline</p><h4>Layers</h4><p>Drag a layer down to put it behind the others.</p></div>
+      <div class="card"><p class="label">Inspector</p><h4>Edit group</h4><p>Work on each part inside the group.</p></div>
+      <div class="card"><p class="label">More options</p><h4>Set pivot</h4><p>Choose the point the wing turns around.</p></div>
+      <div class="card"><p class="label">Stage</p><h4>Animation</h4><p>Rotate a shape and Wiglo records a keyframe.</p></div>
+      <div class="card"><p class="label">Timeline</p><h4>Ruler</h4><p>Click a time, like 0.5 s, before you make a change.</p></div>
+      <div class="card"><p class="label">Stage</p><h4>Exit group</h4><p>Go back to the whole scene.</p></div>
+      <div class="card"><p class="label">Scenes</p><h4>Scene length</h4><p>Change how many seconds your animation lasts.</p></div>
+      <div class="card"><p class="label">Top bar</p><h4>Preview</h4><p>Watch the whole animation in a big window.</p></div>
+    </div>
+  </section>
+
+  <section id="bee-steps">
+    <span class="stamp">Step 6 · Make Your Bee</span>
+    <ol class="steps">
+      <li><strong>New project:</strong> click <span class="menu">New</span>. Click the name at the top and type <span class="code">Lastname Bee</span>. Use <span class="menu">View</span> to zoom in to 200%.</li>
+      <li><strong>Body:</strong> draw an <span class="menu">Ellipse</span> and make it yellow. With the <span class="menu">Brush</span> and a dark color, draw three stripes.</li>
+      <li><strong>Head:</strong> draw a black ellipse for the head, a small red ellipse for the eye, and two antennas with the <span class="menu">Brush</span>.</li>
+      <li><strong>Wings:</strong> draw a purple ellipse and place it on the body. Right-click it and choose <span class="menu">Duplicate</span>. Rotate the copy and move it next to the first wing.</li>
+      <li><strong>Behind:</strong> in the Layers list, drag both wings below the body layers, so the wings are behind the bee.</li>
+      <li><strong>Group:</strong> zoom out, choose <span class="menu">Move</span>, drag a box around the whole bee, and click <span class="menu">Group</span>. Double-click the bee to edit the group.</li>
+      <li><strong>Pivot:</strong> click a wing. Open <span class="menu">More options › Set pivot</span> and click the bottom of the wing. Do the same with the other wing.</li>
+      <li><strong>Flap:</strong> switch to <span class="menu">Animation</span>. Click <span class="code">0.5 s</span> on the ruler and rotate both wings up. Click <span class="code">1 s</span> and rotate them down. Keep going every half second until the end.</li>
+      <li><strong>Fly:</strong> click <span class="menu">Exit group</span>. Choose <span class="menu">View › Fit Scene</span>, make the bee smaller, and move it to the left, outside the stage. Choose <span class="menu">Path</span> and draw the route.</li>
+      <li><strong>Finish:</strong> change the <span class="menu">Scene length</span> so it ends with your last wing keyframe. Click <span class="menu">Preview</span> to watch it.</li>
+    </ol>
+    <div class="exception">
+      <p><strong>Make it yours:</strong> choose your own colors, and try a different route for your bee.</p>
+    </div>
+  </section>
+
   <section id="comments">
-    <span class="stamp gold">Step 4 · Answer in the Comments</span>
+    <span class="stamp gold">Step 7 · Answer in the Comments</span>
     <p>Answer these questions in the <strong>private comments</strong> of your assignment in Google Classroom:</p>
     <ol class="prompts">
       <li><span class="num">01</span><span>Why did you group the shark before drawing the path?</span></li>
@@ -581,13 +638,13 @@
   <section id="submit">
     <span class="stamp">Turning it in</span>
     <ul class="rules">
-      <li class="ok">Click <strong>Share</strong>, then <strong>Copy link</strong>. In Google Classroom, click <span class="menu">Add or create › Link</span> and paste it.</li>
-      <li class="ok">Click <strong>Export › MP4 video</strong> and name it <span class="code">Lastname_Shark.mp4</span>.</li>
-      <li class="ok">Submit your <strong>link</strong> and your <strong>MP4</strong> in Google Classroom.</li>
+      <li class="ok">In each project, click <strong>Share</strong>, then <strong>Copy link</strong>. In Google Classroom, click <span class="menu">Add or create › Link</span> and paste it. You will have <strong>2 links</strong>: shark and bee.</li>
+      <li class="ok">Click <strong>Export › MP4 video</strong> in each project. Name them <span class="code">Lastname_Shark.mp4</span> and <span class="code">Lastname_Bee.mp4</span>.</li>
+      <li class="ok">Submit your <strong>2 links</strong> and your <strong>2 MP4s</strong> in Google Classroom.</li>
       <li class="ok">Answer the <strong>3 questions</strong> in the private comments.</li>
     </ul>
     <div class="exception">
-      <p><strong>Tip:</strong> click <strong>Save .anim</strong> too, so you keep your project on your computer. If you change your animation later, click <strong>Share</strong> again. Your link stays the same.</p>
+      <p><strong>Tip:</strong> click <strong>Save .anim</strong> in each project too, so you keep them on your computer. Give each project its own name before you click Share. If you change your animation later, click <strong>Share</strong> again. Your link stays the same.</p>
     </div>
   </section>
 
