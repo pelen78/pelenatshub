@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Task: Find Your Idea (AP CSP)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12275C;--navy-deep:#0b1740;--gold:#F3B700;--gold-soft:#FFD23D;--teal:#0E7C8B;--green:#0F6E56;--paper:#EDF1FA;--surface:#fff;--ink:#14203A;--muted:#5C6B88;--line:rgba(18,39,92,.16);--panel:#12275C}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Nunito',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.62;font-size:17px;-webkit-font-smoothing:antialiased}
+.cover{position:relative;overflow:hidden;background:radial-gradient(circle at 14% 22%,rgba(243,183,0,.18),transparent 44%),radial-gradient(circle at 86% 78%,rgba(14,124,139,.30),transparent 48%),linear-gradient(160deg,var(--panel),var(--navy-deep));color:#fff;padding:54px 20px 68px;text-align:center;border-bottom:3px solid var(--gold)}
+.cover:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:48px 48px;opacity:.6}.cover-frame{position:relative;max-width:700px;margin:auto;border:3px solid var(--gold);border-radius:14px;padding:40px 26px 34px;background:rgba(255,255,255,.05);box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.eyebrow,.meta,.label,.silk{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.15em}.eyebrow{font-size:12px;letter-spacing:.26em;color:var(--gold-soft);margin-bottom:14px}h1,h2,h3,h4{font-family:'Fredoka',sans-serif}h1{font-size:clamp(44px,9vw,78px);line-height:.98;font-weight:600;letter-spacing:-.02em;text-shadow:0 4px 0 rgba(0,0,0,.22)}h1 .pop{display:block;color:var(--gold)}.subtitle{font-family:'Fredoka',sans-serif;font-weight:400;font-size:clamp(17px,3vw,24px);margin-top:10px;opacity:.92}.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}.chips span{font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;border:1.5px solid rgba(243,183,0,.55);border-radius:999px;padding:6px 13px;background:rgba(255,255,255,.08)}.meta{font-size:11.5px;letter-spacing:.16em;margin-top:20px;color:rgba(255,255,255,.65)}
+main{max-width:880px;margin:auto;padding:24px 24px 44px}section{padding:38px 0 12px;border-bottom:1px dashed var(--line)}section:last-child{border-bottom:none}.silk{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.16em;color:var(--navy);border:2px solid var(--navy);border-radius:5px;padding:8px 16px;margin-bottom:22px}.silk:before{content:attr(data-ref);font-size:11px;letter-spacing:.1em;color:#fff;background:var(--navy);border-radius:3px;padding:2px 6px}.silk.gold{color:#8a5a22;border-color:#B5763A}.silk.gold:before{background:#B5763A}.lead{font-size:19.5px}
+p{margin-bottom:14px}section > p{max-width:68ch}strong{font-weight:700}::selection{background:var(--gold);color:var(--navy-deep)}:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px;border-radius:3px}
+.note p:last-child,.stop p:last-child,.turnin p:last-child,.start p:last-child{margin-bottom:0}
+.start{background:var(--navy);color:#fff;border-radius:14px;padding:24px;margin:18px 0}.start .tag{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}.start h2{font-size:29px;margin:8px 0 12px;font-weight:600;letter-spacing:-.01em}.start p{margin-bottom:12px}.turnin a{color:var(--teal);font-weight:700}
+.readbtn{display:inline-block;margin:6px 8px 6px 0;background:var(--gold);color:var(--navy-deep);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13.5px;letter-spacing:.06em;text-decoration:none;border-radius:8px;padding:10px 16px;box-shadow:0 3px 0 rgba(0,0,0,.18)}.readbtn:hover{background:var(--gold-soft);transform:translateY(-1px)}
+.inline{font-family:'JetBrains Mono',monospace;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:5px;padding:2px 7px;color:var(--teal);white-space:nowrap}
+.question{display:grid;grid-template-columns:54px 1fr;gap:14px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:17px 18px;margin:12px 0}.num{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--gold);font-size:14px;letter-spacing:.06em;padding-top:3px}.question h3{font-size:23px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}.question p{font-size:16.5px;margin-bottom:8px}.question ul{margin-left:20px}.question li{font-size:16px;margin:5px 0}
+.note,.stop{background:#fff;border-radius:0 10px 10px 0;padding:14px 17px;margin:16px 0}.note{border-left:4px solid var(--gold)}.stop{border-left:4px solid var(--teal)}
+.final{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.final div{background:#fff;border:1.5px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:17px;font-size:15.5px}.final strong{display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;letter-spacing:-.01em;color:var(--navy);margin-bottom:4px}.final .when{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-top:8px}
+.turnin{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:12px}.turnin ol,.turnin ul{margin-left:22px}.turnin li{font-size:16.5px;margin:7px 0}
+footer{background:var(--navy-deep);color:rgba(255,255,255,.8);text-align:center;padding:25px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em}footer .who{display:block;margin-top:6px;color:rgba(255,255,255,.6)}
+@media(max-width:700px){.question{grid-template-columns:1fr}.final{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.final{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="../../resources/styles/assignment.css">
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-frame">
+    <p class="eyebrow">AP Computer Science Principles · Performance Task</p>
+    <h1>Find Your <span class="pop">Idea</span></h1>
+    <p class="subtitle">Get ready for the Performance Task</p>
+    <div class="chips"><span>Individual</span><span>Google Doc</span><span>5 ideas</span></div>
+    <p class="meta">ROOM LB6 · SCHOOL YEAR 2026–2027</p>
+  </div>
+</header>
+<main>
+  <section>
+    <span class="silk" data-ref="01">Start Here</span>
+    <p class="lead">The <strong>Performance Task</strong> is <strong>30% of your AP Exam score</strong>. You will build a program of your own choice and explain how it works.</p>
+    <p>We start the task in January. In this activity, you will learn how the task works and choose an idea for your program before the break.</p>
+
+    <div class="start">
+      <p class="tag">Read First</p>
+      <h2>The Official Directions</h2>
+      <p>Read the College Board directions for the Performance Task. Focus on the program requirements and the rules.</p>
+      <p>All the information about the AP Exam is on the College Board exam page. Under <strong>Resources</strong>, open the <strong>Student Handouts</strong> (the task directions) and the <strong>Personalized Project Reference Tip Sheet</strong>.</p>
+      <a class="readbtn" href="https://apcentral.collegeboard.org/courses/ap-computer-science-principles/exam" target="_blank" rel="noopener">AP CSP Exam Page</a>
+    </div>
+  </section>
+
+  <section>
+    <span class="silk" data-ref="02">The Big Picture</span>
+    <p>The task has four parts:</p>
+    <div class="final">
+      <div><strong>Program Code</strong>Your program with comments, saved as a PDF.<span class="when">Digital Portfolio</span></div>
+      <div><strong>Video</strong>A video of your program running, 1 minute or less.<span class="when">Digital Portfolio</span></div>
+      <div><strong>PPR</strong>Screenshots of your procedure and your list.<span class="when">Digital Portfolio</span></div>
+      <div><strong>Written Response</strong>Questions about your program. You can use your PPR.<span class="when">Exam day</span></div>
+    </div>
+    <div class="note"><strong>Important dates:</strong> submit the first three parts by <strong>April 30, 2027</strong>. The AP Exam is on <strong>May 14, 2027</strong>.</div>
+  </section>
+
+  <section>
+    <span class="silk gold" data-ref="03">Your Google Doc</span>
+    <p>Make your own copy of the <strong>Google Doc template</strong>. Answer each question in complete sentences, directly under the question.</p>
+    <a class="readbtn" href="https://docs.google.com/document/d/1KWy-oXZWwcOqFkCbElC6nL6AQDYcx7L6lKrFHOJTpqw/copy" target="_blank" rel="noopener">Make a Copy of the Template</a>
+
+    <div class="question"><div class="num">01</div><div>
+      <h3>The Four Parts</h3>
+      <p>In your own words, explain each part of the task:</p>
+      <ul>
+        <li>Program code</li>
+        <li>Video</li>
+        <li>Personalized Project Reference (PPR)</li>
+        <li>Written response on exam day</li>
+      </ul>
+    </div></div>
+
+    <div class="question"><div class="num">02</div><div>
+      <h3>Program Requirements</h3>
+      <p>List everything your program must include. Explain each requirement in one sentence.</p>
+    </div></div>
+
+    <div class="question"><div class="num">03</div><div>
+      <h3>Five Ideas</h3>
+      <p>Write five ideas for your program. For each idea, answer:</p>
+      <ul>
+        <li>What does the program do?</li>
+        <li>Who would use it?</li>
+        <li>What does the user enter, and what does the program show?</li>
+        <li>What information could it save in a list?</li>
+      </ul>
+      <p>If an idea came from something you saw online, include the link.</p>
+    </div></div>
+
+    <div class="question"><div class="num">04</div><div>
+      <h3>Your Best Idea</h3>
+      <p>Choose your favorite idea and explain why you chose it. Then answer:</p>
+      <ul>
+        <li>What will your list save, and how will the program use it?</li>
+        <li>What procedure with a parameter could you write? What would it do?</li>
+        <li>Where could that procedure use an IF statement and a loop?</li>
+      </ul>
+    </div></div>
+
+    <div class="question"><div class="num">05</div><div>
+      <h3>Programming Language</h3>
+      <p>You can use any programming language, but HTML alone is not allowed. Which language and tool will you use? Why?</p>
+    </div></div>
+
+    <div class="question"><div class="num">06</div><div>
+      <h3>Challenges</h3>
+      <p>Write two challenges you might have while building your program. For each one, explain how you will solve it.</p>
+    </div></div>
+
+    <div class="question"><div class="num">07</div><div>
+      <h3>The Rules</h3>
+      <p>Use the directions to answer:</p>
+      <ul>
+        <li>What are you allowed to do during the task?</li>
+        <li>What are you not allowed to do?</li>
+        <li>What must you do if you use code, images or sounds made by someone else?</li>
+      </ul>
+    </div></div>
+
+    <div class="question"><div class="num">08</div><div>
+      <h3>AI Tools</h3>
+      <p>Use the directions to answer:</p>
+      <ul>
+        <li>How are you allowed to use AI tools in your program?</li>
+        <li>What happens if you use code written by AI and do not give credit?</li>
+      </ul>
+      <p>Next school year, the College Board will replace this task with an <strong>AI Create Project</strong>, where students build an AI app. How do you think AI will change the way apps are made?</p>
+    </div></div>
+
+    <div class="note"><strong>Your ideas must be your own.</strong> You can look online for inspiration, but you must build your own program and be able to explain every part of it.</div>
+  </section>
+
+  <section>
+    <span class="silk" data-ref="04">Turn In</span>
+    <div class="turnin">
+      <p>Turn in your <strong>Google Doc</strong> in Classroom.</p>
+    </div>
+  </section>
+</main>
+<footer>// AP Computer Science Principles · The American School of Tampico · ROOM LB6 · 2026–2027<span class="who">Ms. Ma. Elena Montes (Ms. Pelen)</span></footer>
+
+</body></html>
