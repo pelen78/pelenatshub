@@ -127,3 +127,27 @@ test('www visits use the same canonical browser access cookie', async () => {
   assert.equal(response.status, 302);
   assert.equal(response.headers.get('location'), origin + '/assignments/example/?a=1');
 });
+
+test('videos answer byte ranges so students can skip forward and back', async () => {
+  const { response: entry } = await login('1953', '/assignments/example/');
+  const cookie = cookieFrom(entry);
+  const bytes = new Uint8Array(1000).map((_, i) => i % 256);
+  const serve = async headers => onRequest({
+    request: new Request(new URL('/assignments/example/video.mp4', origin), { headers: { Cookie: cookie, ...headers } }), env,
+    next: async () => new Response(bytes, { headers: { 'Content-Type': 'video/mp4' } })
+  });
+  const part = await serve({ Range: 'bytes=100-199' });
+  assert.equal(part.status, 206);
+  assert.equal(part.headers.get('content-range'), 'bytes 100-199/1000');
+  assert.equal(part.headers.get('accept-ranges'), 'bytes');
+  const got = new Uint8Array(await part.arrayBuffer());
+  assert.equal(got.length, 100); assert.equal(got[0], 100);
+  const open = await serve({ Range: 'bytes=900-' });
+  assert.equal(open.status, 206);
+  assert.equal(open.headers.get('content-range'), 'bytes 900-999/1000');
+  const whole = await serve({});
+  assert.equal(whole.status, 200);
+  assert.equal(whole.headers.get('accept-ranges'), 'bytes');
+  assert.equal((await whole.arrayBuffer()).byteLength, 1000);
+  assert.equal((await serve({ Range: 'bytes=5000-' })).status, 416);
+});

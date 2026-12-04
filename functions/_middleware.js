@@ -61,6 +61,34 @@ function gate(destination, error = '', status = 401) {
 <script>if(location.hash){const n=document.querySelector('input[name="next"]');if(!n.value.includes('#'))n.value+=location.hash;}</script></body></html>`, status, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'", 'Referrer-Policy': 'same-origin' });
 }
 
+// Static assets come back whole, so videos could not be skipped forward or back.
+// Answer byte-range requests for audio and video so the player can seek.
+async function withRanges(request, response) {
+  const type = response.headers.get('Content-Type') || '';
+  if (response.status !== 200 || !/^(video|audio)\//i.test(type)) return response;
+  const body = await response.arrayBuffer();
+  const size = body.byteLength;
+  const headers = new Headers(response.headers);
+  headers.delete('Content-Encoding');
+  headers.set('Accept-Ranges', 'bytes');
+  const head = request.method === 'HEAD';
+  const match = /^bytes=(\d*)-(\d*)$/.exec((request.headers.get('Range') || '').trim());
+  if (!match || (match[1] === '' && match[2] === '')) {
+    headers.set('Content-Length', String(size));
+    return new Response(head ? null : body, { status: 200, headers });
+  }
+  let start, end;
+  if (match[1] === '') { start = Math.max(0, size - Number(match[2])); end = size - 1; }
+  else { start = Number(match[1]); end = match[2] === '' ? size - 1 : Math.min(Number(match[2]), size - 1); }
+  if (start > end || start >= size) {
+    headers.set('Content-Range', `bytes */${size}`); headers.set('Content-Length', '0');
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  headers.set('Content-Length', String(end - start + 1));
+  return new Response(head ? null : body.slice(start, end + 1), { status: 206, headers });
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
@@ -90,7 +118,7 @@ export async function onRequest(context) {
     const response = gate(url.pathname + url.search);
     return request.method === 'HEAD' ? new Response(null, response) : response;
   }
-  const response = await context.next();
+  const response = await withRanges(request, await context.next());
   const secured = new Response(response.body, response);
   secured.headers.set('Cache-Control', 'private, no-store');
   secured.headers.append('Vary', 'Cookie');
