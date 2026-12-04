@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Music Box · Fusion 360 + Arduino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12275C;        /* ATS ink navy */
+    --navy-deep:#0b1740;
+    --gold:#F3B700;        /* ATS signal gold */
+    --gold-soft:#FFD23D;
+    --teal:#0E7C8B;        /* Gulf accent */
+    --green:#0F6E56;
+    --paper:#EDF1FA;       /* cool paper */
+    --surface:#ffffff;
+    --surface-2:#f4f6fb;
+    --ink:#14203A;
+    --muted:#5C6B88;
+    --line:rgba(18,39,92,.16);
+    --stamp-red:#9F1239;
+    --panel:#12275C;       /* fixed dark navy panels (same in both themes) */
+    --panel-2:#0b1740;
+    /* bottle diagram */
+    --bt-sk:#1f6fd1;
+    --bt-prof:rgba(31,111,209,.13);
+    --bt-hi:#f3f5f8;
+    --bt-mid:#c3c8d0;
+    --bt-lo:#7e8692;
+    --bt-edge:#4b5563;
+    --bt-cav:#eef2f8;
+    --bt-wall:#5f6875;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --navy:#7fa0ff;
+      --navy-deep:#05091c;
+      --gold:#FFD23D;
+      --gold-soft:#FFE07A;
+      --teal:#3ac6d6;
+      --green:#4bd6ab;
+      --paper:#080d1e;
+      --surface:#111a33;
+      --surface-2:#0c1429;
+      --ink:#e9eeff;
+      --muted:#9aabcf;
+      --line:rgba(130,160,230,.22);
+      --stamp-red:#f2778f;
+      --panel:#0f2350;
+      --panel-2:#070f26;
+      --bt-sk:#7fb0ff;
+      --bt-prof:rgba(127,176,255,.16);
+      --bt-hi:#e4e8ef;
+      --bt-mid:#a2aab6;
+      --bt-lo:#5d6572;
+      --bt-edge:#d4dbe7;
+      --bt-cav:#0a1226;
+      --bt-wall:#97a1b0;
+    }
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.62;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:var(--navy-deep)}
+  :focus-visible{outline:2.5px solid var(--gold);outline-offset:2px;border-radius:3px}
+  strong{font-weight:700}
+
+  /* ---------- Passport cover (hero) ---------- */
+  .cover{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 16% 20%, rgba(243,183,0,.20), transparent 44%),
+      radial-gradient(circle at 84% 80%, rgba(14,124,139,.32), transparent 48%),
+      linear-gradient(160deg,var(--panel) 0%,var(--panel-2) 100%);
+    color:#fff;
+    padding:58px 20px 78px;
+    text-align:center;
+    border-bottom:3px solid var(--gold);
+  }
+  .cover::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.15) 1.4px, transparent 1.4px);
+    background-size:22px 22px;
+    opacity:.55;pointer-events:none;
+  }
+  @keyframes slam{0%{transform:rotate(-11deg) scale(2.4);opacity:0}
+                  60%{transform:rotate(-11deg) scale(.94);opacity:1}
+                  100%{transform:rotate(-11deg) scale(1);opacity:1}}
+  @media (prefers-reduced-motion:no-preference){
+    .approved{animation:slam .55s cubic-bezier(.2,1.4,.5,1) .35s both}
+  }
+  .cover-frame{
+    position:relative;
+    max-width:660px;
+    margin:0 auto;
+    border:3px solid var(--gold);
+    border-radius:22px;
+    padding:44px 26px 36px;
+    background:rgba(255,255,255,.05);
+    box-shadow:0 18px 44px rgba(0,0,0,.30);
+  }
+  .cover-frame::before{
+    content:"";
+    position:absolute;inset:8px;
+    border:2px dashed rgba(243,183,0,.45);
+    border-radius:15px;
+    pointer-events:none;
+  }
+  .cover .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--gold-soft);margin-bottom:14px;
+  }
+  .cover h1{
+    font-family:'Fredoka',sans-serif;
+    font-size:clamp(44px,9vw,78px);
+    font-weight:600;
+    letter-spacing:-.02em;
+    line-height:.98;
+    text-shadow:0 4px 0 rgba(0,0,0,.22);
+  }
+  .cover h1 .pop{display:inline-block;color:var(--gold);transform:rotate(-2.5deg)}
+  .cover .subtitle{
+    font-family:'Fredoka',sans-serif;
+    font-weight:400;
+    font-size:clamp(17px,3vw,24px);
+    color:#fff;opacity:.92;
+    margin-top:10px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:20px}
+  .chips span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    background:rgba(255,255,255,.10);
+    border:1.5px solid rgba(243,183,0,.55);
+    border-radius:999px;
+    padding:6px 13px;
+  }
+  .cover .meta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;letter-spacing:.16em;
+    margin-top:20px;
+    color:rgba(255,255,255,.65);
+  }
+  .approved{
+    position:absolute;right:-4px;bottom:-22px;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold-soft);
+    border:3px double var(--gold-soft);
+    border-radius:10px;
+    padding:8px 14px;
+    background:rgba(11,23,64,.9);
+    transform:rotate(-11deg);
+  }
+  @media (max-width:560px){
+    .approved{position:static;display:inline-block;margin-top:20px;transform:rotate(-3deg)}
+  }
+
+  /* ---------- Layout ---------- */
+  main{max-width:860px;margin:0 auto;padding:24px 24px 0}
+  section{padding:44px 0 8px;border-bottom:1px dashed var(--line)}
+  section:last-of-type{border-bottom:none}
+
+  /* stamp-style section headers */
+  .stamp{
+    display:inline-block;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--navy);
+    border:2px dashed var(--navy);
+    border-radius:8px;
+    padding:8px 16px;
+    transform:rotate(-1.6deg);
+    margin-bottom:22px;
+  }
+  .stamp.red{color:var(--stamp-red);border-color:var(--stamp-red);transform:rotate(1.4deg)}
+  .stamp.gold{color:var(--gold);border-color:var(--gold);transform:rotate(-1deg)}
+
+  p{margin-bottom:14px;max-width:68ch}
+  .lead{font-size:19.5px}
+
+  /* ---------- Cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:10px 0 24px}
+  .card{
+    background:var(--surface);
+    border:1.5px solid var(--line);
+    border-top:4px solid var(--gold);
+    border-radius:12px;
+    padding:20px 18px 16px;
+  }
+  .card .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin-bottom:8px;
+  }
+  .card h4{font-family:'Fredoka',sans-serif;font-weight:600;font-size:21px;letter-spacing:-.01em;margin-bottom:8px}
+  .card p{font-size:16px;margin-bottom:0}
+  .card.good{border-top-color:var(--green)}
+  .card.bad{border-top-color:var(--stamp-red)}
+  .example-link{
+    display:inline-flex;align-items:center;gap:8px;margin:2px 0 6px;
+    font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.02em;
+    color:var(--navy);text-decoration:none;
+    border-bottom:2px solid var(--gold);padding-bottom:2px;
+    transition:gap .18s;
+  }
+  .example-link:hover{gap:13px}
+
+  /* ---------- Numbered steps ---------- */
+  .steps{margin:16px 0 22px;padding-left:0;list-style:none;counter-reset:step}
+  .steps li{
+    counter-increment:step;
+    position:relative;
+    padding:12px 0 12px 46px;
+    border-bottom:1px solid var(--line);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    content:counter(step,decimal-leading-zero);
+    position:absolute;left:0;top:12px;
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;
+    color:var(--gold);
+  }
+  .code{
+    font-family:'JetBrains Mono',monospace;font-size:14.5px;
+    background:var(--surface);border:1px solid var(--line);border-radius:6px;
+    padding:2px 8px;color:var(--teal);white-space:nowrap;
+  }
+  .num{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:var(--teal);white-space:nowrap}
+  .menu{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--teal);font-weight:500}
+  .exception{
+    border-left:4px solid var(--gold);
+    background:var(--surface);
+    border-radius:0 10px 10px 0;
+    padding:14px 18px;
+    margin:18px 0;
+  }
+  .exception p{margin-bottom:0}
+
+  /* ---------- Rules ---------- */
+  .rules{list-style:none;margin:12px 0 24px}
+  .rules li{
+    padding:10px 0 10px 30px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  .rules li:last-child{border-bottom:none}
+  .rules li::before{
+    content:"✕";
+    position:absolute;left:2px;top:10px;
+    color:var(--stamp-red);
+    font-weight:700;
+  }
+  .rules li.ok::before{content:"✓";color:var(--green)}
+  .rules .example-link{margin-top:6px}
+  .yes{color:var(--green);font-weight:700}
+  .no{color:var(--stamp-red);font-weight:700}
+
+  /* ---------- Key caps (Enter vs Esc) ---------- */
+  .keycap{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:96px;height:58px;padding:0 18px;margin:6px 0 12px;
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:22px;
+    color:var(--ink);background:var(--surface-2);
+    border:1.5px solid var(--line);border-bottom-width:6px;border-radius:12px;
+  }
+  .card.good .keycap{border-color:var(--green)}
+  .card.bad .keycap{border-color:var(--stamp-red)}
+
+  /* ---------- Video ---------- */
+  .video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px rgba(11,23,64,.28);margin:16px 0 4px;background:#000}
+  .video video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .vctrls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 6px}
+  .vctrls button{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13.5px;border:1.5px solid var(--navy);color:var(--navy);background:transparent;border-radius:8px;padding:9px 16px;cursor:pointer}
+  .vctrls button.main{background:var(--navy);color:var(--paper);min-width:112px}
+  .vctrls button:hover{transform:translateY(-1px)}
+  .vtime{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);margin-left:auto}
+  .chap-label{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin:16px 0 8px}
+  .chapters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .chapters button{
+    display:inline-flex;align-items:baseline;gap:7px;
+    font-family:'Nunito',sans-serif;font-weight:700;font-size:14.5px;
+    color:var(--ink);background:var(--surface);
+    border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;cursor:pointer;
+  }
+  .chapters button i{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+  .chapters button:hover{border-color:var(--gold)}
+  .chapters button.on{background:var(--gold);border-color:var(--gold);color:#1d1608}
+  .chapters button.on i{color:#4a3a06}
+  .yt-link{margin-top:10px}
+
+  footer{background:var(--navy-deep);color:rgba(255,255,255,.8);text-align:center;padding:25px;font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:40px}
+  footer .who{display:block;margin-top:6px;color:rgba(255,255,255,.6)}
+  .dl{display:block;text-decoration:none;color:#fff;background:var(--panel);border-radius:12px;padding:20px 22px;margin:18px 0 10px;border:2px solid transparent;transition:border-color .18s}
+  .dl:hover{border-color:var(--gold)}
+  .dl .tag{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}
+  .dl .t{display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:24px;margin:4px 0 2px}
+  .dl .u{display:block;font-size:15.5px;color:rgba(255,255,255,.8)}
+  .dl .btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--gold);color:#0b1740;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;padding:10px 20px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s}
+  .dl:hover .btn{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+  .vplayer{margin:16px 0 8px}
+  .vplayer .video{margin-top:0}
+  .vlabel{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin:26px 0 8px;font-weight:700}
+</style>
+<style>
+  h3{font-family:'Fredoka',sans-serif;font-weight:600;font-size:23px;letter-spacing:-.01em;margin:26px 0 8px}
+  .codebox{background:var(--panel-2);border-radius:12px;padding:18px 20px;overflow-x:auto;margin:14px 0 18px}
+  .codebox pre{font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.75;color:#d6e2ff}
+  .codebox .cm{color:#8da2d6}
+  .codebox .kw{color:var(--gold-soft)}
+  .codebox .fn{color:#68d6c0}
+  .codebox .n{color:#f29ca8}
+  .codebox .todo{color:#0b1740;background:var(--gold-soft);border-radius:3px;padding:0 4px}
+  .wiring{width:100%;border-collapse:collapse;margin:12px 0 20px;background:var(--surface);border-radius:12px;overflow:hidden;border:1.5px solid var(--line)}
+  .wiring th{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;text-align:left;color:#fff;background:var(--panel);padding:10px 14px}
+  .wiring td{padding:10px 14px;border-top:1px solid var(--line);font-size:16px}
+  .songs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+  .songs span{font-weight:700;font-size:14.5px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:5px 13px}
+  .fix{background:var(--surface);border:1.5px solid var(--line);border-left:4px solid var(--stamp-red);border-radius:0 12px 12px 0;padding:16px 20px;margin:20px 0}
+  .fix h4{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;margin-bottom:8px}
+  .fix dt{font-weight:800;margin-top:10px}
+  .fix dd{margin-left:0;color:var(--muted)}
+</style>
+<link rel="stylesheet" href="../../resources/styles/assignment.css">
+</head>
+<body>
+
+
+<header class="cover">
+  <div class="cover-frame">
+    <p class="eyebrow">MakerSpace · Task 13 · Fusion 360 + Arduino</p>
+    <h1>Christmas <span class="pop">Music</span> Box</h1>
+    <p class="subtitle">Turn one of your boxes into a music box that plays two Christmas songs.</p>
+    <div class="chips">
+      <span>Fusion 360</span>
+      <span>Arduino Uno</span>
+      <span>Passive Buzzer</span>
+      <span>2 Buttons</span>
+      <span>2 Songs</span>
+    </div>
+    <p class="meta">SCHOOL YEAR 2026–2027 · ROOM LB6</p>
+    <div class="approved">Ho ho ho!</div>
+  </div>
+</header>
+
+<main>
+
+  <section id="mission">
+    <span class="stamp">Your Mission</span>
+    <p class="lead">Design and build a <strong>musical box</strong> in Fusion 360, then program an <strong>Arduino</strong> so it plays <strong>two Christmas songs</strong>. Each button plays a different song.</p>
+    <p>You already made 3 boxes. <strong>Pick the one that fits your project best</strong> and use it as the starting point. You may change it as much as you want.</p>
+    <div class="cards">
+      <div class="card">
+        <p class="label">Task 11</p>
+        <h4>Sliding Lid Box</h4>
+        <p>The lid slides off so you can reach the board. Put the buttons and sound holes on the lid or on a side.</p>
+      </div>
+      <div class="card">
+        <p class="label">Task 11</p>
+        <h4>Arduino Case</h4>
+        <p>It is already made for the Uno. Make it taller so the buzzer, buttons and wires fit too.</p>
+      </div>
+      <div class="card">
+        <p class="label">Task 12</p>
+        <h4>Hinge Box</h4>
+        <p>The lid opens like a real music box. Leave room for the wires to bend when the lid moves.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="part1">
+    <span class="stamp gold">Part 1 · Fusion Design</span>
+    <p>Create your musical box. You may design it in any style you like.</p>
+    <ol class="steps">
+      <li><strong>Open the box you chose and save a copy.</strong> Use <span class="menu">File › Save As</span> and name it <span class="code">Lastname_MusicBox</span>.</li>
+      <li><strong>Measure your real parts.</strong> Use a ruler or a caliper on the Arduino Uno, the buzzer and the buttons. Write the numbers down before you model.</li>
+      <li><strong>Make room inside.</strong> The Arduino board, the buzzer, 2 buttons and all the wires must fit. Leave about <span class="num">2 mm</span> extra around each part.</li>
+      <li><strong>Add sound holes.</strong> Put small holes right over the buzzer so the sound comes out clearly. A <span class="menu">Rectangular</span> or <span class="menu">Circular Pattern</span> makes this fast.</li>
+      <li><strong>Add the openings.</strong> One hole for each button, and one for the USB port so you can plug in the cable and upload your code.</li>
+      <li><strong>Make it yours.</strong> Add a Christmas style: a tree, a star, snowflakes or your name with <span class="menu">Emboss</span>.</li>
+    </ol>
+    <div class="exception">
+      <p><strong>Accurate measurements save filament.</strong> Check your sizes with <span class="menu">Inspect › Measure</span> before you export. A box that does not fit has to be printed again.</p>
+    </div>
+  </section>
+
+  <section id="part2">
+    <span class="stamp gold">Part 2 · Arduino Programming</span>
+    <p>Program your Arduino to play two different Christmas songs.</p>
+    <ul class="rules">
+      <li class="ok">Both songs must be correctly coded: the right notes and the right rhythm.</li>
+      <li class="ok">The buttons connected to the Arduino trigger the sound when you press them.</li>
+      <li class="ok">Your code is organized so you can easily switch between Song 1 and Song 2.</li>
+    </ul>
+
+    <h3>Wiring</h3>
+    <p>Use a <strong>passive</strong> buzzer. It can play different notes. An active buzzer only beeps.</p>
+    <table class="wiring">
+      <tr><th>Part</th><th>Connect to</th></tr>
+      <tr><td>Buzzer (+)</td><td>Pin <span class="num">8</span></td></tr>
+      <tr><td>Buzzer (−)</td><td><span class="num">GND</span></td></tr>
+      <tr><td>Button 1 (Song 1)</td><td>One leg to pin <span class="num">2</span>, the other leg to <span class="num">GND</span></td></tr>
+      <tr><td>Button 2 (Song 2)</td><td>One leg to pin <span class="num">3</span>, the other leg to <span class="num">GND</span></td></tr>
+    </table>
+    <p>You don't need resistors for the buttons. The code turns on the Arduino's own pull-up resistor with <span class="code">INPUT_PULLUP</span>.</p>
+
+    <h3>Song ideas</h3>
+    <div class="songs">
+      <span>Jingle Bells</span>
+      <span>We Wish You a Merry Christmas</span>
+      <span>Deck the Halls</span>
+      <span>Silent Night</span>
+      <span>Joy to the World</span>
+    </div>
+
+    <h3>Starter code</h3>
+    <p>Song 1 already has the first line of Jingle Bells. Finish it, or replace it with another song. Then write Song 2.</p>
+    <div class="codebox">
+<pre><span class="cm">// Christmas Music Box - Your Full Name Here</span>
+
+<span class="cm">// Notes (frequency in Hz). REST means silence.</span>
+<span class="kw">#define</span> REST <span class="n">0</span>
+<span class="kw">#define</span> C4 <span class="n">262</span>
+<span class="kw">#define</span> D4 <span class="n">294</span>
+<span class="kw">#define</span> E4 <span class="n">330</span>
+<span class="kw">#define</span> F4 <span class="n">349</span>
+<span class="kw">#define</span> G4 <span class="n">392</span>
+<span class="kw">#define</span> A4 <span class="n">440</span>
+<span class="kw">#define</span> B4 <span class="n">494</span>
+<span class="kw">#define</span> C5 <span class="n">523</span>
+<span class="kw">#define</span> D5 <span class="n">587</span>
+<span class="kw">#define</span> E5 <span class="n">659</span>
+<span class="kw">#define</span> F5 <span class="n">698</span>
+<span class="kw">#define</span> G5 <span class="n">784</span>
+
+<span class="kw">const int</span> buzzerPin  = <span class="n">8</span>;
+<span class="kw">const int</span> button1Pin = <span class="n">2</span>;
+<span class="kw">const int</span> button2Pin = <span class="n">3</span>;
+
+<span class="cm">// Beats: 1 = whole, 2 = half, 4 = quarter, 8 = eighth</span>
+
+<span class="cm">// ----- SONG 1: Jingle Bells -----</span>
+<span class="kw">int</span> song1Notes[] = { E4, E4, E4,  E4, E4, E4,  E4, G4, C4, D4, E4 };
+<span class="kw">int</span> song1Beats[] = { <span class="n">4</span>,  <span class="n">4</span>,  <span class="n">2</span>,   <span class="n">4</span>,  <span class="n">4</span>,  <span class="n">2</span>,   <span class="n">4</span>,  <span class="n">4</span>,  <span class="n">4</span>,  <span class="n">4</span>,  <span class="n">1</span>  };
+<span class="cm">// <span class="todo">YOUR TURN</span> Add the rest of the song to both lists.</span>
+
+<span class="cm">// ----- SONG 2: name of your song -----</span>
+<span class="kw">int</span> song2Notes[] = { REST };
+<span class="kw">int</span> song2Beats[] = { <span class="n">4</span> };
+<span class="cm">// <span class="todo">YOUR TURN</span> Write your second song here.</span>
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">pinMode</span>(buzzerPin, OUTPUT);
+  <span class="fn">pinMode</span>(button1Pin, INPUT_PULLUP);
+  <span class="fn">pinMode</span>(button2Pin, INPUT_PULLUP);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">if</span> (<span class="fn">digitalRead</span>(button1Pin) == LOW) {
+    <span class="fn">playSong</span>(song1Notes, song1Beats, <span class="kw">sizeof</span>(song1Notes) / <span class="kw">sizeof</span>(<span class="kw">int</span>));
+  }
+  <span class="kw">if</span> (<span class="fn">digitalRead</span>(button2Pin) == LOW) {
+    <span class="fn">playSong</span>(song2Notes, song2Beats, <span class="kw">sizeof</span>(song2Notes) / <span class="kw">sizeof</span>(<span class="kw">int</span>));
+  }
+}
+
+<span class="cm">// Plays any song. You don't need to change this part.</span>
+<span class="kw">void</span> <span class="fn">playSong</span>(<span class="kw">int</span> notes[], <span class="kw">int</span> beats[], <span class="kw">int</span> length) {
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="n">0</span>; i &lt; length; i++) {
+    <span class="kw">int</span> duration = <span class="n">1000</span> / beats[i];
+    <span class="kw">if</span> (notes[i] != REST) {
+      <span class="fn">tone</span>(buzzerPin, notes[i], duration);
+    }
+    <span class="fn">delay</span>(duration * <span class="n">1.3</span>);
+    <span class="fn">noTone</span>(buzzerPin);
+  }
+}</pre>
+    </div>
+
+    <div class="fix">
+      <h4>It does not work? Check this first</h4>
+      <dl>
+        <dt>The buzzer only beeps the same sound.</dt>
+        <dd>You are using an active buzzer. Change it for a passive one.</dd>
+        <dt>Nothing happens when I press a button.</dt>
+        <dd>Turn the button 90°. Use two legs on opposite corners so the button really opens and closes the circuit.</dd>
+        <dt>The song sounds wrong.</dt>
+        <dd>Check that both lists have the same number of items. Each note needs one beat.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="submit">
+    <span class="stamp">Turning it in</span>
+    <p>Submit a <strong>slide presentation</strong> in Google Classroom. It must include:</p>
+    <ol class="steps">
+      <li>The <strong>objective</strong> of the project.</li>
+      <li>The <strong>materials</strong> you used.</li>
+      <li><strong>Screenshots</strong> of your Fusion 360 design.</li>
+      <li>A <strong>link to your STL file</strong>: <span class="code">Lastname_MusicBox.stl</span>. Upload it to Google Drive and share it so anyone with the link can open it.</li>
+      <li>Your <strong>Arduino code</strong>.</li>
+      <li>A <strong>short video</strong> of your Christmas box working, playing both songs.</li>
+    </ol>
+    <div class="exception">
+      <p><strong>Make it look good.</strong> Use themes, colors, fonts and images so your presentation is organized and creative. Test your STL link before you turn in. A link I can't open counts as not turned in.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>// MakerSpace · The American School of Tampico · ROOM LB6 · 2026–2027<span class="who">Ms. Ma. Elena Montes (Ms. Pelen)</span></footer>
+</body>
+</html>
