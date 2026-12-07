@@ -94,6 +94,15 @@ h1, h2, h3, p { margin: 0; }
 .welcome-art { position: relative; margin-left: -23%; background: var(--ats-gold); clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
 .welcome-art::after { content: ""; position: absolute; inset: 0 0 0 18px; background: url("resources/images/hero-banner.webp") center / cover no-repeat; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
 .subject-line { display: none; }
+.subject-heading { display: none; }
+body.choosing .subject-heading {
+  display: block;
+  margin: 24px clamp(15px, 2vw, 28px) 0;
+  font: 700 clamp(1.3rem, 2vw, 1.8rem)/1.2 var(--hub-display);
+}
+body.choosing .course-grid { margin-top: 12px; }
+body.choosing :is(.dashboard-content, .search, a[href="#activity-log"]) { display: none; }
+body.choosing .teacher-access { margin-left: auto; }
 
 .course-grid, .dashboard-content { margin-inline: clamp(15px, 2vw, 28px); }
 .course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-block: 21px; }
@@ -217,6 +226,8 @@ body.locked .dashboard-content { margin-top: 20px; }
 @media (max-width: 550px) {
   html { scroll-padding-top: 130px; }
   .topbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; padding: 9px 13px; gap: 7px 10px; min-height: 112px; }
+  body.choosing .topbar { min-height: 58px; }
+  body.choosing .sidebar { top: 58px; height: calc(100dvh - 58px); }
   .brand { font-size: 25px; gap: 6px; }
   .brand > .icon { width: 24px; height: 24px; }
   .teacher-access { padding: 8px; font-size: .76rem; }
@@ -243,7 +254,7 @@ body.locked .dashboard-content { margin-top: 20px; }
 }
 </style>
 </head>
-<body>
+<body class="choosing">
 
 <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-16-4 20"/></symbol>
@@ -302,7 +313,8 @@ body.locked .dashboard-content { margin-top: 20px; }
       <div class="welcome-art" aria-hidden="true"></div>
     </section>
 
-    <div class="course-grid" id="courseCards" aria-label="Courses"></div>
+    <h2 class="subject-heading">Choose your subject</h2>
+    <div class="course-grid" id="courseCards" role="group" aria-label="Courses"></div>
 
     <div class="dashboard-content">
       <section class="panel assignments-panel" id="activity-log" aria-labelledby="log-title">
@@ -1281,7 +1293,7 @@ const statusCounts = document.getElementById('statusCounts');
 const activityLog = document.getElementById('activity-log');
 const currentGroup = document.getElementById('currentGroup');
 
-let activeGroup=groupNames[0];
+let activeGroup=null;
 let activeFilter='all';
 let query='';
 
@@ -1332,6 +1344,7 @@ function render(){
     button.setAttribute('aria-pressed', selected);
   });
 
+  if (!activeGroup) return;
   const g=DATA[activeGroup];
   const list=visibleActivities(activeGroup);
   noteEl.textContent=g.note||'';
@@ -1386,8 +1399,9 @@ function render(){
 function selectGroup(name,updateHash=true){
   if(!DATA[name]) return;
   activeGroup=name;
-  if(updateHash) history.replaceState(null,'', '#'+slug(name));
-  if(!lockedGroup){ try{ localStorage.setItem('classhub-group', name); }catch(e){} }
+  document.body.classList.remove('choosing');
+  const hash = '#'+slug(name);
+  if(updateHash && location.hash !== hash) history.pushState(null,'',hash);
   render();
 }
 
@@ -1452,25 +1466,26 @@ searchEl.addEventListener('keydown', event => {
   }
 });
 
-/* pick initial group: locked subject > URL hash > last used > first */
-(function init(){
-  if(lockedGroup){
-    document.body.classList.add('locked');
-    document.getElementById('subjectLine').textContent=lockedGroup;
-    selectGroup(lockedGroup,false);
-    return;
+function showRoute() {
+  const group = lockedGroup || groupFromHash();
+  if (group) {
+    selectGroup(group, false);
+  } else if (!location.hash || !activeGroup) {
+    activeGroup = null;
+    activeFilter = 'all';
+    query = searchEl.value = '';
+    document.body.classList.add('choosing');
+    render();
   }
-  const fromHash=groupFromHash();
-  let saved=null; try{ saved=localStorage.getItem('classhub-group'); }catch(e){}
-  const start = fromHash || (groupNames.includes(saved)?saved:groupNames[0]);
-  selectGroup(start, !fromHash);
-})();
-
-window.addEventListener('hashchange',()=>{
-  if(lockedGroup) return;
-  const n=groupFromHash();
-  if(n) selectGroup(n,false);
-});
+}
+if (lockedGroup) {
+  document.body.classList.add('locked');
+  document.getElementById('subjectLine').textContent = lockedGroup;
+} else {
+  document.querySelectorAll('.brand, .home-link').forEach(link => link.href = location.pathname);
+}
+showRoute();
+window.addEventListener('hashchange', showRoute);
 </script>
 
 </body>
