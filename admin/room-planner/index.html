@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Room Planner · Pelen Hub</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="lucide.min.js"></script>
+    <script defer src="jszip.min.js"></script>
+    <script defer src="exceljs.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="/admin/" class="logo"
+          ><svg width="38" height="38" viewBox="0 0 40 40">
+            <path fill="#45cfa9" d="M2 10 18 17V37L2 30Z" />
+            <path fill="#fff" d="M22 17 38 10V30L22 37Z" />
+            <path fill="#ff6572" d="M4 6 20 0 36 6 20 13Z" /></svg
+          >Pelen Hub</a
+        ><span class="divider"></span
+        ><span class="school">The American School of Tampico</span
+        ><a class="back" href="/admin/"
+          ><i data-lucide="arrow-left"></i> Teacher dashboard</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="top">
+        <div>
+          <small>HIGH SCHOOL</small>
+          <h1>Room Planner</h1>
+        </div>
+        <div id="tools" class="flex"></div>
+      </div>
+      <nav></nav>
+      <div id="page"></div>
+      <footer>
+        <span
+          ><i data-lucide="shield-check"></i> Files stay in your browser. Save a
+          plan before closing this tab.</span
+        ><button data-act="help">
+          How it works <i data-lucide="circle-help"></i>
+        </button>
+      </footer>
+    </main>
+    <dialog>
+      <form id="form"><div id="modal"></div></form>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

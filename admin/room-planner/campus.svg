@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 244">
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#c7deec" stroke-width=".7"/></pattern>
+<g id="window" fill="#8ec4e1" stroke="#1b527d" stroke-width="1.6"><path d="M0 0h18v23H0z"/><path d="M9 0v23M0 7h18"/><path stroke="white" opacity=".45" d="M4 9v11M13 9v11"/></g>
+<g id="wing"><path fill="#d4e8f3" d="M0 0h147v91H0z"/><path fill="#fff" d="M0 8h147v35H0zM0 51h147v36H0z"/>
+<use href="#window" x="12" y="14"/><use href="#window" x="46" y="14"/><use href="#window" x="80" y="14"/><use href="#window" x="114" y="14"/><use href="#window" x="12" y="57"/><use href="#window" x="46" y="57"/><use href="#window" x="80" y="57"/><use href="#window" x="114" y="57"/>
+<path fill="#407da9" d="M-5 -3h157v8H-5zM-4 43h155v6H-4z"/></g>
+<g id="tree"><path fill="#80d0b3" d="M0 0C-37-2-15-75 0-77S35-1 0 0Z"/><path fill="none" d="M0 19V-49M0-16l12-13M0-29l-7-10"/></g>
+</defs>
+<path fill="url(#grid)" d="M0 0h500v244H0z"/>
+<circle cx="350" cy="99" r="72" fill="#ffe4a3"/>
+<g stroke="#1b527d" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none">
+<path stroke="#a0c4da" d="M22 207h456M40 216h92m13 0h23m151 6h120M72 48h38m-21-5v10M443 83h21m-10-11v22"/>
+<path fill="white" stroke="#97c0d8" d="M42 86q0-11 17-10 8-30 33-13 18-9 24 10 17 0 18 13Z"/>
+<path d="M146 47q7-2 12 6 4-9 13-8m-6-16q5-1 9 4 3-7 11-6"/>
+<use href="#wing" x="47" y="115"/><use href="#wing" x="305" y="115"/>
+<path fill="#fff" d="M186 91h128v115H186z"/><path fill="#d4e8f3" d="M179 89l71-33 71 33v6H179z"/><path fill="#fff" d="M180 86l70-34 70 34Z"/><path d="M250 52V10"/><path fill="#de4656" d="M250 10q12-6 25 0t22 0v22q-12 5-22 0t-25 0Z"/>
+<circle cx="250" cy="112" r="13" fill="#fff"/><path d="M250 102v10l6 3"/>
+<path fill="#31618c" d="M204 140h92v66h-92z"/><path fill="#acd6ec" d="M224 155h52v51h-52z"/><path d="M250 155v51M224 169h52m-32 12v9m12-9v9"/>
+<path fill="#fff" d="M200 140h12v66h-12zM288 140h12v66h-12z"/><path fill="#71c9af" d="M194 133h112v10H194z"/>
+<use href="#tree" x="48" y="187"/><use href="#tree" x="446" y="187"/><use href="#tree" transform="translate(415 194) scale(.68)"/>
+<path fill="#7bc9a8" d="M88 206q-3-19 18-15 8-19 24-2 15-9 22 7 17-8 19 10Zm242 0q8-15 19-9 9-22 25-8 24-10 24 17Z"/>
+<path fill="white" d="M194 200h112v6H194zM187 206h126v6H187zM180 212h140v6H180z"/>
+</g></svg>

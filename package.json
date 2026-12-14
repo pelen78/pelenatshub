@@ -10,7 +10,12 @@
     "postinstall": "npm run build"
   },
   "dependencies": {
-    "jose": "^6.2.12"
+    "@fontsource-variable/manrope": "5.3.2",
+    "exceljs": "4.4.0",
+    "jose": "^6.2.12",
+    "jszip": "3.10.1",
+    "lucide": "1.91.0",
+    "pdfjs-dist": "4.10.38"
   },
   "devDependencies": {
     "wrangler": "^4.136.2"
