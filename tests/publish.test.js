@@ -12,10 +12,10 @@ function state() {
 }
 function input() { return { action: 'save', revision, requestId: crypto.randomUUID(), group: 'Comp Apps', entry: { title: 'Una actividad nueva', description: 'Descripción con acentos', date: 'Week 4', status: 'now', link: '', pinned: false }, html: '<!doctype html><html><body>Hola</body></html>' }; }
 
-test('student subjects publish without a hub button, including reuploaded legacy HTML', () => {
+test('student subjects and games publish without a hub button, including reuploaded legacy HTML', () => {
   const plain = '<html><body><a href="reading.html">Reading</a><style>body{color:red}</style></body></html>';
   const legacy = addBackLink(plain, 'assignments/old/index.html', 'Resources');
-  for (const group of ['Comp Apps', 'MakerSpace', 'AP CS Principles']) {
+  for (const group of ['Comp Apps', 'MakerSpace', 'AP CS Principles', 'Games']) {
     for (const html of [plain, legacy]) {
       const result = preparePublication(state(), { ...input(), group, html });
       const page = result.files.find(f => f.path === result.entry.link).content;
@@ -24,15 +24,13 @@ test('student subjects publish without a hub button, including reuploaded legacy
     }
   }
 });
-test('other groups keep their hub button when publishing or reuploading', () => {
-  for (const group of ['Resources', 'Games']) {
-    const value = { ...input(), group };
-    const result = preparePublication(state(), value);
-    const page = result.files.find(f => f.path === result.entry.link).content;
-    assert.match(page, /<a data-hub-back href="\.\.\/\.\.\/index.html#/);
-    const replacement = preparePublication(state(), { ...value, html: page });
-    assert.equal(replacement.files.find(f => f.path === replacement.entry.link).content, page);
-  }
+test('Resources keeps its hub button when publishing or reuploading', () => {
+  const value = { ...input(), group: 'Resources' };
+  const result = preparePublication(state(), value);
+  const page = result.files.find(f => f.path === result.entry.link).content;
+  assert.match(page, /<a data-hub-back href="\.\.\/\.\.\/index.html#/);
+  const replacement = preparePublication(state(), { ...value, html: page });
+  assert.equal(replacement.files.find(f => f.path === replacement.entry.link).content, page);
 });
 
 test('new HTML, metadata and publication marker are written together; existing entries survive', () => {
